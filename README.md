@@ -39,6 +39,20 @@ your-project/
 | 막기만 있음 | force push, `reset --hard`, `DROP TABLE` 은 **사용자 확인(ask)** |
 | — | lock 파일 직접 수정 금지, `curl ... \| bash` 차단 |
 
+## 함께 설치되는 플러그인
+
+`.claude/settings.json` 에 등록되어 있어서, 이 템플릿으로 만든 프로젝트를 처음 열면 설치하라고 안내가 뜬다 (폴더 신뢰 창을 수락한 뒤).
+
+| 플러그인 | 만든 곳 | 하는 일 |
+|---|---|---|
+| `claude-code-setup@claude-plugins-official` | Anthropic 공식 | 프로젝트를 훑어보고 맞는 훅·스킬·에이전트·MCP를 추천 |
+| `agent-skills@addy-agent-skills` | Addy Osmani | `/spec` `/plan` `/build` `/test` `/review` `/ship` 등 단계별 개발 명령어 |
+
+- 둘 다 훅이 없어서 이 템플릿의 안전장치 훅과 충돌하지 않는다.
+- agent-skills 는 세션마다 약 4천 토큰을 쓴다. 필요 없는 프로젝트에선 `settings.json` 의 `enabledPlugins` 에서 `false` 로 바꾼다.
+- agent-skills 에도 `code-reviewer`, `security-auditor` 에이전트가 있다. 이 템플릿의 `.claude/agents/` 쪽이 프로젝트 전용이므로, 헷갈리면 "프로젝트의 code-reviewer 써줘"라고 말한다.
+- `/build auto` 는 계획 한 번 승인 후 끝까지 자동으로 커밋까지 하므로 처음엔 `auto` 없이 쓴다.
+
 ## 쓰는 법
 
 1. 이 폴더 내용을 새 프로젝트 맨 위에 복사
