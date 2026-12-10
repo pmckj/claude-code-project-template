@@ -1,0 +1,8 @@
+# 개인 설정 (팀 저장소에 올리지 않음)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# 비밀값
+.env
+.env.*
+!.env.example
